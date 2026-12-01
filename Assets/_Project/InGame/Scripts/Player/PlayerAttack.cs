@@ -1,4 +1,5 @@
 ﻿// Last assigned by 丹羽
+using System.Buffers;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -6,84 +7,85 @@ namespace GFF2026.InGame
 {
     public class PlayerAttack : MonoBehaviour
     {
-        //腕の種類をenum
-        enum ArmType
-        {
-            Right,
-            Left
-        }
+        //攻撃用のコライダーを取得
+        [SerializeField] Collider punchCollider;
 
         //攻撃の間隔を計測する変数
         float attackTime;
-        //振る腕を決める変数
-        ArmType armType;
 
         //IPlayerStatusを継承
         IPlayerStatus status;
 
-        //右腕のコライダーを取得
-        [SerializeField] Collider rightArmCollider;
-        //左腕コライダーを取得
-        [SerializeField] Collider leftArmCollider;
-
-        private void Awake()
+        void Awake()
         {
             if (!TryGetComponent(out status))
             {
                 Debug.LogError($"{name} に IPlayerStatus を実装したコンポーネントがありません", this);
             }
-
-            //初めに振る腕を右手に設定
-            armType = ArmType.Right;
         }
 
-        private void Update()
+        void Update()
         {
             //攻撃時間を計測
             attackTime += Time.deltaTime;
 
             //経過時間がAttackSpeedを超えたら腕を振る処理
-            if(attackTime >= status.AttackSpeed)
+            if (attackTime >= status.AttackSpeed)
             {
-                switch (armType)
-                {
-                    //右腕の処理
-                    case ArmType.Right:
-                        //左手の当たり判定を無効にする
-                        leftArmCollider.enabled = false;
-                        //右手の当たり判定を有効にする
-                        rightArmCollider.enabled = true;
-                        //次回の時間経過時の振る腕を左手にする
-                        armType = ArmType.Left;
-                        break;
-                    
-                    case ArmType.Left:
-                        //右手の当たり判定を無効にする
-                        rightArmCollider.enabled = false;
-                        //左手の当たり判定を有効にする
-                        leftArmCollider.enabled = true;
-                        //次回の時間経過時の振る腕を右手にする
-                        armType = ArmType.Right;
-                        break;
-                }
+                punchCollider.enabled = true;
+
+                Debug.Log("攻撃しました");
 
                 //経過時間をリセット
                 attackTime = 0;
+                Punch();
             }
         }
 
-        //腕にIDamageableコンポーネントを継承しているオブジェクトが当たった時の処理
-        private void OnTriggerEnter(Collider other)
+        void Punch()
         {
-            //腕に当たったオブジェクトがIDamageableを持っているか検知
-            if (other.TryGetComponent<IDamageable>(out var damageable))
-            {
-                //TakeDamage関数にAttackPowerの数値を送る
-                damageable.TakeDamage(status.AttackPower);
+            // 判定を行う座標、サイズを取得する
+            var position = punchCollider.bounds.center;
+            var extents = punchCollider.bounds.extents;
 
-                //腕の判定を無効にする
-                rightArmCollider.enabled = false;
-                leftArmCollider.enabled = false;
+            // 当たり判定の結果を入れる配列を借りる
+            var results = ArrayPool<Collider>.Shared.Rent(32);
+
+            try
+            {
+                // コライダーの位置に球体の当たり判定を生成して衝突したオブジェクトの数と情報を取得する
+                var hits = Physics.OverlapBoxNonAlloc(position, extents, results);
+
+                IDamageable nearest = null;
+                var nearestDistance = float.MaxValue;
+
+                if (hits <= 0) { return; }
+
+                // 衝突したオブジェクトの数分ループさせる
+                for (var i = 0; i < hits; i++)
+                {
+                    var hit = results[i];
+                    if (!hit.TryGetComponent<IDamageable>(out var damageable)) { continue; }
+
+                    // 衝突したブロックパーツの位置とコライダーの位置との距離を算出する
+                    var distance = Vector3.Distance(transform.position, hit.transform.position);
+
+                    // 一番近いブロックパーツの距離よりも近いブロックパーツが見つかったら
+                    // それをターゲットとする
+                    if (distance < nearestDistance)
+                    {
+                        nearest = damageable;
+                        nearestDistance = distance;
+                    }
+                }
+
+                // 一番近いブロックパーツにダメージを与える
+                nearest?.TakeDamage(status.AttackPower);
+            }
+            finally
+            {
+                // 借りたコライダーの配列を返す
+                ArrayPool<Collider>.Shared.Return(results);
             }
         }
     }
