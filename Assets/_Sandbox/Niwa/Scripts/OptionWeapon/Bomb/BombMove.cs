@@ -34,7 +34,7 @@ public class BombMove : MonoBehaviour
         if (other.TryGetComponent<IDamageable>(out var damageable))
         {
             isHit = true;
-            explosionrange.radius = status.AttackRange;
+            explosionrange.radius = status.AttackRange / 2;
             explosionrange.enabled = true;
         }
     }

@@ -224,7 +224,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BombStatus
   initialAttackPower: 160
-  initialAttackRange: 8
+  initialAttackRange: 16
   initialAttackSpeed: 1
   initialAttackRecoil: 1
   initialAttackNumber: 0

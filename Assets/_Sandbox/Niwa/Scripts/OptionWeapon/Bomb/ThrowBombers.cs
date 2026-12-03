@@ -40,8 +40,6 @@ public class ThrowBombers : MonoBehaviour
 
     public void ThrowBomb()
     {
-        Debug.Log($"ThrowBomb Called: AttackNumber = {status.AttackNumber}");
-
         for (int i = 0; i < status.AttackNumber; i++)
         {
             angle = Random.Range(0, 8);
