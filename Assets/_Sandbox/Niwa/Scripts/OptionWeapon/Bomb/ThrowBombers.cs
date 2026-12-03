@@ -6,6 +6,7 @@ public class ThrowBombers : MonoBehaviour
 {
     [SerializeField] GameObject bomb;
     [SerializeField] Transform player;
+    [SerializeField] BombMove bombMove;
     [SerializeField]int angle = 5;
     [SerializeField] InputActionReference shootAction;
     [SerializeField] float coolTime = 5f;
@@ -33,16 +34,14 @@ public class ThrowBombers : MonoBehaviour
         }
     }
 
-    //private void Start()
-    //{
-    //    ThrowBomb();
-    //}
-
     public void ThrowBomb()
     {
         for (int i = 0; i < status.AttackNumber; i++)
         {
             angle = Random.Range(0, 8);
+
+            Debug.Log($"ThrowBomber.AttackRange:{status.AttackRange}");
+            bombMove.Initialized(status.AttackPower, status.AttackRange, status.AttackSpeed);
 
             GameObject bomber = Instantiate(
                 bomb,

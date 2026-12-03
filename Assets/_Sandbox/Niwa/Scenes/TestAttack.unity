@@ -6505,7 +6505,7 @@ MonoBehaviour:
   Gain: 0.5
   Use2DDistance: 1
   UseCameraSpace: 0
-  SignalCombinationMode: 0
+  SignalCombinationMode: 1
   ReactionSettings:
     m_SecondaryNoise: {fileID: 11400000, guid: 69ce8388f6785dd4c8c39915efece2f4, type: 2}
     AmplitudeGain: 5
@@ -45881,6 +45881,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ThrowBombers
   bomb: {fileID: 7605218744488943413, guid: 6367b5a9ee582c242aa19a83cb96286a, type: 3}
   player: {fileID: 1568879355}
+  bombMove: {fileID: 2428234894737423262, guid: 6367b5a9ee582c242aa19a83cb96286a, type: 3}
   angle: 5
   shootAction: {fileID: -8217315371177121745, guid: da3ddd5bef1ab4c44a94d8e75d21e60f, type: 3}
   coolTime: 15
@@ -45897,7 +45898,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BombStatus
   initialAttackPower: 150
-  initialAttackRange: 8
+  initialAttackRange: 16
   initialAttackSpeed: 1
   initialAttackRecoil: 1
   initialAttackNumber: 2

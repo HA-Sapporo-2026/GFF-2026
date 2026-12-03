@@ -7,24 +7,19 @@ public class BombMove : MonoBehaviour
 
     public bool isHit = false;
 
-    public IWeaponStatus status;
-
-    void Awake()
-    {
-        if (!TryGetComponent(out status))
-        {
-            Debug.LogError($"{name} に IPlayerWeapon を実装したコンポーネントがありません", this);
-        }
-    }
+    public int bombPower;
+    public float explosionRange;
+    public float bombspeed;
 
     private void Start()
     {
         explosionrange.enabled = false;
+        Debug.Log(explosionRange);
     }
 
     void Update()
     {
-        transform.position += transform.forward * status.AttackSpeed * Time.deltaTime;
+        transform.position += transform.forward * bombspeed * Time.deltaTime;
     }
 
     private void OnTriggerEnter(Collider other)
@@ -34,8 +29,15 @@ public class BombMove : MonoBehaviour
         if (other.TryGetComponent<IDamageable>(out var damageable))
         {
             isHit = true;
-            explosionrange.radius = status.AttackRange / 2;
+            explosionrange.radius = explosionRange / 2;
             explosionrange.enabled = true;
         }
+    }
+
+    public void Initialized(int power, float range, float speed)
+    {
+        bombPower = power;
+        explosionRange = range;
+        bombspeed = speed;
     }
 }

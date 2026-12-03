@@ -3,7 +3,7 @@
 public class BombStatus : MonoBehaviour, IWeaponStatus
 {
     [SerializeField] int initialAttackPower = 150;  //攻撃力の初期値
-    [SerializeField] float initialAttackRange = 8.0f;  //攻撃範囲の初期値
+    [SerializeField] float initialAttackRange = 16.0f;  //攻撃範囲の初期値
     [SerializeField] float initialAttackSpeed = 1.0f;  //攻撃速度の初期値
     [SerializeField] float initialAttackRecoil = 1.0f; //反動の初期値
     [SerializeField] int initialAttackNumber = 2; //発射数の初期値
