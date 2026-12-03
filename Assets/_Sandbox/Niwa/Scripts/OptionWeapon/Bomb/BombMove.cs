@@ -3,10 +3,19 @@ using UnityEngine;
 
 public class BombMove : MonoBehaviour
 {
-    [SerializeField] float speed;
-    [SerializeField] Collider explosionrange;
+    [SerializeField] SphereCollider  explosionrange;
 
     public bool isHit = false;
+
+    public IWeaponStatus status;
+
+    void Awake()
+    {
+        if (!TryGetComponent(out status))
+        {
+            Debug.LogError($"{name} に IPlayerWeapon を実装したコンポーネントがありません", this);
+        }
+    }
 
     private void Start()
     {
@@ -15,7 +24,7 @@ public class BombMove : MonoBehaviour
 
     void Update()
     {
-        transform.position += transform.forward * speed * Time.deltaTime;
+        transform.position += transform.forward * status.AttackSpeed * Time.deltaTime;
     }
 
     private void OnTriggerEnter(Collider other)
@@ -24,8 +33,8 @@ public class BombMove : MonoBehaviour
 
         if (other.TryGetComponent<IDamageable>(out var damageable))
         {
-            Debug.Log("BombHit");
             isHit = true;
+            explosionrange.radius = status.AttackRange;
             explosionrange.enabled = true;
         }
     }

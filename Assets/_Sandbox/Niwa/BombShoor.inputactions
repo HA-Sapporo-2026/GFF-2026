@@ -1,0 +1,36 @@
+{
+    "version": 1,
+    "name": "BombShoor",
+    "maps": [
+        {
+            "name": "Shoot",
+            "id": "c2c16926-3115-4598-968b-ea2feb3bde82",
+            "actions": [
+                {
+                    "name": "shoot",
+                    "type": "Button",
+                    "id": "fb7da630-7f90-4c35-b6d1-e5a2c54adf50",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "a4d4d832-50d8-4ca5-8185-6b082ba7a4d1",
+                    "path": "<Keyboard>/e",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "shoot",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
+        }
+    ],
+    "controlSchemes": []
+}

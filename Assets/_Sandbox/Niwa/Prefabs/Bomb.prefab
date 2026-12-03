@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4215290565721013606}
-  - component: {fileID: 2901467625268847960}
+  - component: {fileID: 8280319652566861656}
   - component: {fileID: 889812283821430660}
   m_Layer: 0
   m_Name: Explosionrange
@@ -33,8 +33,8 @@ Transform:
   m_Children: []
   m_Father: {fileID: 4337539339310657664}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!65 &2901467625268847960
-BoxCollider:
+--- !u!135 &8280319652566861656
+SphereCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -52,7 +52,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 0
   serializedVersion: 3
-  m_Size: {x: 8, y: 5, z: 8}
+  m_Radius: 8
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!114 &889812283821430660
 MonoBehaviour:
@@ -81,6 +81,7 @@ GameObject:
   - component: {fileID: 8363412759457120613}
   - component: {fileID: 1361035789847507559}
   - component: {fileID: 1038702077044272328}
+  - component: {fileID: 6180955954844354062}
   - component: {fileID: 2428234894737423262}
   m_Layer: 0
   m_Name: Bomb
@@ -210,6 +211,23 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 126
   m_CollisionDetection: 0
+--- !u!114 &6180955954844354062
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7605218744488943413}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 008a1f02c4786644ca9448818855c2cb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BombStatus
+  initialAttackPower: 160
+  initialAttackRange: 8
+  initialAttackSpeed: 1
+  initialAttackRecoil: 1
+  initialAttackNumber: 0
 --- !u!114 &2428234894737423262
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -222,6 +240,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 44472ddc98185bf41995aa06df41ac03, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BombMove
-  speed: 10
-  explosionrange: {fileID: 2901467625268847960}
+  explosionrange: {fileID: 8280319652566861656}
   isHit: 0
