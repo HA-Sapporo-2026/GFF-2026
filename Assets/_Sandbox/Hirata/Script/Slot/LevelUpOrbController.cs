@@ -3,7 +3,7 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-namespace SandBox.Hirata
+namespace Sandbox.Hirata
 {
     /// <summary>
     /// レベルアップ玉の獲得と使用を制御し、抽選や保留管理を連携するクラス
