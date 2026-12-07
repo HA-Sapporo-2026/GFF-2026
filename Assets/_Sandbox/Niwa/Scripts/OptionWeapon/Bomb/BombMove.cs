@@ -14,7 +14,6 @@ public class BombMove : MonoBehaviour
     private void Start()
     {
         explosionrange.enabled = false;
-        Debug.Log(explosionRange);
     }
 
     void Update()
@@ -29,7 +28,7 @@ public class BombMove : MonoBehaviour
         if (other.TryGetComponent<IDamageable>(out var damageable))
         {
             isHit = true;
-            explosionrange.radius = explosionRange / 2;
+            explosionrange.radius = explosionRange / 4;
             explosionrange.enabled = true;
         }
     }

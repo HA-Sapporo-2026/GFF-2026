@@ -40,7 +40,6 @@ public class ThrowBombers : MonoBehaviour
         {
             angle = Random.Range(0, 8);
 
-            Debug.Log($"ThrowBomber.AttackRange:{status.AttackRange}");
             bombMove.Initialized(status.AttackPower, status.AttackRange, status.AttackSpeed);
 
             GameObject bomber = Instantiate(

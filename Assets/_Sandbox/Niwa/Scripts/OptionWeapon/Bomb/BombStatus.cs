@@ -33,14 +33,14 @@ public class BombStatus : MonoBehaviour, IWeaponStatus
     /// <param name="power">加算する攻撃力<param>
     public void IncreaseAttackPower(int power)
     {
-        AttackPower = Mathf.Min(AttackPower + power, 444);
+        AttackPower = Mathf.Min(AttackPower + power, 448);
     }
 
     /// <summary>
     /// 攻撃範囲を加算する処理
     /// <summary>
     /// <param name="range">加算する攻撃範囲<param>
-    public void IncreaseAttackRange(int range)
+    public void IncreaseAttackRange(float range)
     {
         AttackRange = Mathf.Min(AttackRange + range, 26);
     }
@@ -58,7 +58,7 @@ public class BombStatus : MonoBehaviour, IWeaponStatus
     /// 反動を減算する処理
     /// <summary>
     /// <param name="recoil">減算する反動<param>
-    public void IncreaseAttackRecoil(int recoil)
+    public void IncreaseAttackRecoil(float recoil)
     {
         AttackRecoil = Mathf.Max(AttackRecoil - recoil, 0);
     }

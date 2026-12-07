@@ -11,7 +11,6 @@ public class Explosion : MonoBehaviour
     {
         if (other.TryGetComponent<IDamageable>(out var damageable))
         {
-            Debug.Log("ExplosionHit");
             damageable.TakeDamage(bombMove.bombPower);
             bombMove.isHit = false;
             Destroy(bomb);
