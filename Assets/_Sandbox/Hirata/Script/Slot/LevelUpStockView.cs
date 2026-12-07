@@ -4,7 +4,7 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Sandbox.Hirata
+namespace SandBox.Hirata
 {
     /// <summary>
     /// レベルアップ玉の保留表示やアニメーション、音声を管理するクラス

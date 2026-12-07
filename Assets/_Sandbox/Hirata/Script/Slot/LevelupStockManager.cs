@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace Sandbox.Hirata
+namespace SandBox.Hirata
 {
     /// <summary>
     /// レベルアップ玉の保留一覧を管理するクラス
