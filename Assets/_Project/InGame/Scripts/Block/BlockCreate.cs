@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using System.Collections.Generic;
 
@@ -10,13 +9,13 @@ public class BlockCreate : MonoBehaviour
     [SerializeField] GameObject blockPartsPrefab4;//パーツの種類4
     [SerializeField] GameObject blockPartsPrefab5;//パーツの種類5
 
+    private int randomSize;//生成する星の大きさ
+    [SerializeField] int sSize;//小さい星の大きさ
+    [SerializeField] int mSize;//普通の星の大きさ
+    [SerializeField] int lSize;//大きい星の大きさ
 
-    private int randomSize = 5;//生成する星の大きさ
+    [SerializeField] int normalSize = 100;//1個の星の大きさ
     [SerializeField] int blockObj = 5;//生成する星の数
-
-    [Header("生成範囲 (X,Z)")]
-    public Vector2 spawnRangeX = new Vector2(-50f, 50f);//X座標の範囲
-    public Vector2 spawnRangeZ = new Vector2(-50f, 50f);//Z座標の範囲
 
     [Header("ブロック同士の間隔")]
     [SerializeField] float blockSpacing = 5f;//星同士の距離
@@ -27,31 +26,69 @@ public class BlockCreate : MonoBehaviour
 
     void Start()
     {
+        //大きい1つの惑星を作成
+        // ブロックの半径
+        float radius2 = normalSize / 2f;
+
+        // 親ブロックを生成
+        GameObject block2 = new GameObject("NormalBlock");
+        block2.transform.position = new Vector3(0, -1, 0);
+
+        // 円形にブロックを配置
+        for (int x = -normalSize / 2; x <= normalSize / 2; x++)
+        {
+            for (int z = -normalSize / 2; z <= normalSize / 2; z++)
+            {
+                float distance = Mathf.Sqrt(x * x + z * z);//円形にするための処理
+
+                if (distance > (normalSize / 2f) - 0.5f)
+                    continue;
+
+                // 4つのパーツをまとめる親
+                GameObject partGroup = new GameObject("PartGroup");
+
+                partGroup.transform.SetParent(block2.transform);
+                partGroup.transform.localPosition = new Vector3(x, 0, z);
+
+                // パーツを4つ生成
+                for (float px = 0; px < 1; px += 0.5f)
+                {
+                    for (float pz = 0; pz < 1; pz += 0.5f)
+                    {
+                        GameObject part2 = Instantiate(
+                            blockPartsPrefab1,
+                            partGroup.transform
+                        );
+
+                        part2.transform.localPosition = new Vector3(px, 0, pz);
+                    }
+                }
+
+
+            }
+        }
+
         // ブロックを複数生成
         for (int i = 0; i < blockObj; i++)
         {
             // 生成するPrefabをランダムに選択
             GameObject randomPrefab;
 
-            int type = Random.Range(0, 5);
+            int type = Random.Range(0, 6);
 
-            if (type == 0)
-            {
-                randomPrefab = blockPartsPrefab1;
-            }
-            else if (type == 1)
+            if (type <= 2)//3割生成される
             {
                 randomPrefab = blockPartsPrefab2;
             }
-            else if (type == 2)
+            else if (type == 3)//1割生成される
             {
                 randomPrefab = blockPartsPrefab3;
             }
-            else if (type == 3)
+            else if (type == 4)//1割生成される
             {
                 randomPrefab = blockPartsPrefab4;
             }
-            else
+            else                            //1割生成される
             {
                 randomPrefab = blockPartsPrefab5;
             }
@@ -61,15 +98,15 @@ public class BlockCreate : MonoBehaviour
 
             if (typeSize == 0)
             {
-                randomSize = 10;
+                randomSize = sSize;
             }
             else if (typeSize == 1)
             {
-                randomSize = 20;
+                randomSize = mSize;
             }
             else
             {
-                randomSize = 30;
+                randomSize = lSize;
             }
 
             // ブロックの半径
@@ -81,19 +118,40 @@ public class BlockCreate : MonoBehaviour
             int maxAttempts = 100;//位置を探す最大回数。
             bool validPosition = false;//正しい生成位置が見つかったかどうか。
 
+
             for (int attempt = 0; attempt < maxAttempts; attempt++)
             {
-                Vector3 candidate = new Vector3(
-                    Random.Range(spawnRangeX.x, spawnRangeX.y),
-                    0f,
-                    Random.Range(spawnRangeZ.x, spawnRangeZ.y)
-                );//仮の生成位置
+                // 最初の円の内側からランダムな位置を取得
+                Vector2 randomPos = Random.insideUnitCircle * radius2;
 
+                Vector3 candidate = new Vector3(
+                    randomPos.x,
+                    0f,
+                    randomPos.y
+                );
+
+                // ブロック全体が最初の円の内側に収まるか確認
+                float distanceFromCenter = Vector2.Distance(
+                    new Vector2(candidate.x, candidate.z),
+                    Vector2.zero
+                );
+
+                if (distanceFromCenter + radius > radius2)
+                    continue;
+
+                // ほかのブロックと重ならないか確認
                 if (!IsOverlapping(candidate, radius))
                 {
                     spawnPoint = candidate;
                     validPosition = true;
                     break;
+                }
+                //重なった場合
+                else
+                {
+                    Debug.Log("パーツが重なった");
+                    //ノーマルブロックのパーツだけ消す
+
                 }
             }
 
@@ -117,7 +175,7 @@ public class BlockCreate : MonoBehaviour
             {
                 for (int z = -randomSize / 2; z <= randomSize / 2; z++)
                 {
-                    float distance = Mathf.Sqrt(x * x + z * z);
+                    float distance = Mathf.Sqrt(x * x + z * z);//円形にするための処理
 
                     if (distance > (randomSize / 2f) - 0.5f)
                         continue;
@@ -133,35 +191,8 @@ public class BlockCreate : MonoBehaviour
                     {
                         for (float pz = 0; pz < 1; pz += 0.5f)
                         {
-                            // パーツごとにPrefabをランダム選択
-                            int partType = Random.Range(0, 10);
-
-                            GameObject partPrefab;
-
-                            if (partType <= 3)
-                            {
-                                partPrefab = blockPartsPrefab1;
-                            }
-                            else if (partType >3 && partType < 7)
-                            {
-                                partPrefab = blockPartsPrefab2;
-                            }
-                            else if (partType > 6 && partType < 8)
-                            {
-                                partPrefab = blockPartsPrefab3;
-                            }
-                            else if (partType > 7 && partType < 9)
-                            {
-                                partPrefab = blockPartsPrefab4;
-                            }
-                            else
-                            {
-                                partPrefab = blockPartsPrefab5;
-                            }
-
-                            // 選択したPrefabを生成
                             GameObject part = Instantiate(
-                                partPrefab,
+                                randomPrefab,
                                 partGroup.transform
                             );
 
