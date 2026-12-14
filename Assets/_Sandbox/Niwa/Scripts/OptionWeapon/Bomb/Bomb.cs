@@ -1,7 +1,7 @@
 ﻿using GFF2026.InGame;
 using UnityEngine;
 
-public class BombMove : MonoBehaviour
+public class Bomb : MonoBehaviour
 {
     [SerializeField] SphereCollider  explosionrange;
 
@@ -10,6 +10,7 @@ public class BombMove : MonoBehaviour
     public int bombPower;
     public float explosionRange;
     public float bombspeed;
+    public float bombRecoil;
 
     private void Start()
     {
@@ -33,10 +34,11 @@ public class BombMove : MonoBehaviour
         }
     }
 
-    public void Initialized(int power, float range, float speed)
+    public void Initialized(int power, float range, float speed, float recoil)
     {
         bombPower = power;
         explosionRange = range;
         bombspeed = speed;
+        bombRecoil = recoil;
     }
 }

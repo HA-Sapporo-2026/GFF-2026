@@ -225,3 +225,6 @@ MonoBehaviour:
   explosionrange: {fileID: 8280319652566861656}
   isHit: 0
   bombPower: 0
+  explosionRange: 0
+  bombspeed: 0
+  bombRecoil: 0

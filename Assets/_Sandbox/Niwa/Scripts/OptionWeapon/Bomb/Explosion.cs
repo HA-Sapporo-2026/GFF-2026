@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class Explosion : MonoBehaviour
 {
-    [SerializeField] BombMove bombMove;
+    [SerializeField] Bomb bombMove;
     [SerializeField] GameObject bomb;
 
 
