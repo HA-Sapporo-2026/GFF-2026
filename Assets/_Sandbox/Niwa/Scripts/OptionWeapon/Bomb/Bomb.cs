@@ -4,29 +4,32 @@ using UnityEngine;
 
 public class Bomb : MonoBehaviour
 {
-    int bombPower;
-    float explosionRange;
-    float bombspeed;
-    float bombRecoil;
+    public int power;
+    public float range;
+    public float speed;
+    public float recoil;
+    bool isHit;
 
     void Update()
     {
-        transform.position += transform.forward * bombspeed * Time.deltaTime;
+        transform.position += transform.forward * speed * Time.deltaTime;
     }
 
     void OnTriggerEnter(Collider other)
     {
         // IDamageableを継承したコンポーネントを持つ当たり判定と衝突していなければ何もしない
-        if (!other.TryGetComponent<IDamageable>(out _)) { return; }
+        if (isHit || !other.TryGetComponent<IDamageable>(out _)) { return; }
 
         // 不要なメモリ割り当てを避ける為ArrayPoolから配列を借りる
-        var results = ArrayPool<Collider>.Shared.Rent(64);
+        var results = ArrayPool<Collider>.Shared.Rent(512);
+
+        isHit = true;
 
         try
         {
             // 当たり判定の半径を算出する
             // 範囲ステータスは直径(パーツ単位)の為、半径として半分の値の0.5（1パーツ=0.5）を半径とする
-            float radius = explosionRange / 2 * 0.5f;
+            float radius = range / 2 * 0.5f;
 
             // 球体のレイキャストを行い範囲内にあるコライダーを取得する
             var hits = Physics.OverlapSphereNonAlloc(transform.position, radius, results);
@@ -38,7 +41,7 @@ public class Bomb : MonoBehaviour
                 if (!results[i].TryGetComponent<IDamageable>(out var damageable)) { continue; }
 
                 // 範囲内のIDamageable（ブロックパーツ）にダメージを与える
-                damageable.TakeDamage(bombPower);
+                damageable.TakeDamage(power);
             }
         }
         finally
@@ -48,14 +51,14 @@ public class Bomb : MonoBehaviour
         }
 
         // 自身は破棄する
-        Destroy(gameObject);
+        gameObject.SetActive(false);
     }
 
     public void Initialized(int power, float range, float speed, float recoil)
     {
-        bombPower = power;
-        explosionRange = range;
-        bombspeed = speed;
-        bombRecoil = recoil;
+        this.power = power;
+        this.range = range;
+        this.speed = speed;
+        this.recoil = recoil;
     }
 }

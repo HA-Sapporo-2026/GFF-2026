@@ -11,7 +11,7 @@ public static class BomberStatusDefinition
     //レベルを元に範囲を返す処理
     public static float GetRange(int level)
     {
-        return 0.2f * level + 16;
+        return level * 0.2f + 16;
     }
 
     //レベルを元に速度を返す処理
@@ -23,6 +23,6 @@ public static class BomberStatusDefinition
     //レベルを元に反動を返す処理
     public static float GetRecoil(int level)
     {
-        return 1 - 0.02f * level;
+        return (50 - level) / 50.0f;
     }
 }

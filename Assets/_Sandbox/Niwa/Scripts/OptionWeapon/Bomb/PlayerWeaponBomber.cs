@@ -40,6 +40,7 @@ public class PlayerWeaponBomber : MonoBehaviour, IPlayerWeapon
         {
             Debug.LogError($"{name} に IPlayerWeapon を実装したコンポーネントがありません", this);
         }
+
     }
 
     public void ThrowBombs()
@@ -84,16 +85,16 @@ public class PlayerWeaponBomber : MonoBehaviour, IPlayerWeapon
 
     public void IncreaseRangeLevel(int increaseLevel = 1)
     {
-        RangeLevel = Mathf.Min(RangeLevel + RangeLevel, MaxLevel);
+        RangeLevel = Mathf.Min(RangeLevel + increaseLevel, MaxLevel);
     }
 
     public void IncreaseSpeedLevel(int increaseLevel = 1)
     {
-        SpeedLevel = Mathf.Min(SpeedLevel + RangeLevel, MaxLevel);
+        SpeedLevel = Mathf.Min(SpeedLevel + increaseLevel, MaxLevel);
     }
 
     public void IncreaseRecoilLevel(int increaseLevel = 1)
     {
-        RecoilLevel = Mathf.Min(RecoilLevel + RangeLevel, MaxLevel);
+        RecoilLevel = Mathf.Min(RecoilLevel + increaseLevel, MaxLevel);
     }
 }
