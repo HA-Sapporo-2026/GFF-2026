@@ -5,12 +5,11 @@ public class PlayerWeaponBomber : MonoBehaviour, IPlayerWeapon
 {
     const int MaxLevel = 50;
 
-    [SerializeField] GameObject bomb;
     [SerializeField] Transform player;
-    [SerializeField] Bomb bombMove;
+    [SerializeField] Bomb bombPrefab;
     [SerializeField] int angle = 5;
     [SerializeField] InputActionReference shootAction;
-    [SerializeField] float coolTime = 5f;
+    [SerializeField] float coolTime = 15f;
 
     private float nextFireTime = 0f;
     IPlayerWeapon weapon;
@@ -59,13 +58,13 @@ public class PlayerWeaponBomber : MonoBehaviour, IPlayerWeapon
         {
             angle = Random.Range(0, 8);
 
-            bombMove.Initialized(power, range, speed, recoil);
-
-            GameObject bomber = Instantiate(
-                bomb,
+            Bomb bomb = Instantiate(
+                bombPrefab,
                 player.position,
                 Quaternion.Euler(0, angle * 45, 0)
             );
+
+            bomb.Initialized(power, range, speed, recoil);
         }
     }
 

@@ -16,7 +16,7 @@ namespace GFF2026.InGame
 
         protected override void OnDamaged(int damage)
         {
-            Debug.Log("Hit");
+            Debug.Log($"名前:{name}残りの耐久{Durability}");
         }
     }
 }
