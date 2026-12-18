@@ -3,6 +3,8 @@ using UnityEngine.InputSystem;
 
 public class PlayerWeaponBomber : MonoBehaviour, IPlayerWeapon
 {
+    const int MaxLevel = 50;
+
     [SerializeField] GameObject bomb;
     [SerializeField] Transform player;
     [SerializeField] Bomb bombMove;
@@ -50,7 +52,7 @@ public class PlayerWeaponBomber : MonoBehaviour, IPlayerWeapon
         float number = 2;
         if (weapon.RecoilLevel % 5 == 0)
         {
-           number += weapon.RecoilLevel / 5; 
+           number += weapon.RecoilLevel / 5;
         }
 
         for (int i = 0; i < number; i++)
@@ -78,6 +80,21 @@ public class PlayerWeaponBomber : MonoBehaviour, IPlayerWeapon
 
     public void IncreasePowerLevel(int increaseLevel = 1)
     {
-        throw new System.NotImplementedException();
+        PowerLevel = Mathf.Min(PowerLevel + increaseLevel, MaxLevel);
+    }
+
+    public void IncreaseRangeLevel(int increaseLevel = 1)
+    {
+        RangeLevel = Mathf.Min(RangeLevel + RangeLevel, MaxLevel);
+    }
+
+    public void IncreaseSpeedLevel(int increaseLevel = 1)
+    {
+        SpeedLevel = Mathf.Min(SpeedLevel + RangeLevel, MaxLevel);
+    }
+
+    public void IncreaseRecoilLevel(int increaseLevel = 1)
+    {
+        RecoilLevel = Mathf.Min(RecoilLevel + RangeLevel, MaxLevel);
     }
 }

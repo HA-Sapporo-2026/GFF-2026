@@ -23,6 +23,6 @@ public static class BomberStatusDefinition
     //レベルを元に反動を返す処理
     public static float GetRecoil(int level)
     {
-        return 1 - 0.2f * level;
+        return 1 - 0.02f * level;
     }
 }
